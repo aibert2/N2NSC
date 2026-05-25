@@ -1,6 +1,6 @@
-# NGSF
+# N2NSC
 
-**Node-text and Graph-structure Semantic Fusion** for text-attributed graph anomaly detection.
+**Node-to-Neighborhood Semantic Consistency** for text-attributed graph anomaly detection.
 
 ## Requirements
 

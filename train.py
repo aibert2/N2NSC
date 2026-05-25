@@ -15,7 +15,7 @@ from prompts import build_prompt
 from metrics import compute_metrics, best_threshold
 
 
-class NGSFDataset(Dataset):
+class N2NSCDataset(Dataset):
     def __init__(self, rows: list[dict], tokenizer, gnn_embeddings: torch.Tensor, pos_id: int, neg_id: int, max_length: int):
         self.rows = rows
         self.tokenizer = tokenizer
@@ -130,8 +130,8 @@ def main() -> None:
     pos_id, neg_id = token_ids(tokenizer)
     gnn_embeddings = torch.load(gnn_path, map_location="cpu", weights_only=True)
 
-    train_ds = NGSFDataset(read_jsonl(train_path), tokenizer, gnn_embeddings, pos_id, neg_id, args.max_length)
-    val_ds = NGSFDataset(read_jsonl(val_path), tokenizer, gnn_embeddings, pos_id, neg_id, args.max_length)
+    train_ds = N2NSCDataset(read_jsonl(train_path), tokenizer, gnn_embeddings, pos_id, neg_id, args.max_length)
+    val_ds = N2NSCDataset(read_jsonl(val_path), tokenizer, gnn_embeddings, pos_id, neg_id, args.max_length)
     train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, collate_fn=collate, num_workers=0)
     val_loader = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False, collate_fn=collate)
 
